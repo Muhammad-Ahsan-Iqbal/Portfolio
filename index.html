@@ -1,99 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Muhammad Ahsan Iqbal</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahsan | Cybersecurity Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#05070f,#0a0f1f,#05070f);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    z-index:1000;
+}
+
+nav h2{
+    font-family:'Orbitron';
+    color:#00f7ff;
+}
+
+nav a{
+    color:#ccc;
+    margin-left:20px;
+    text-decoration:none;
+    transition:0.3s;
+}
+nav a:hover{
+    color:#00f7ff;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:3rem;
+    font-family:'Orbitron';
+    color:#00f7ff;
+    animation: glow 2s infinite alternate;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:600px;
+    color:#aaa;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #00f7ff; }
+    to{ text-shadow:0 0 25px #00f7ff; }
+}
+
+/* SECTION */
+section{
+    padding:100px 10%;
+}
+
+.title{
+    font-size:2rem;
+    margin-bottom:40px;
+    color:#00f7ff;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    padding:20px;
+    margin:15px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+}
+
+/* SKILLS */
+.skill{
+    margin-bottom:10px;
+}
+.bar{
+    height:8px;
+    background:#222;
+    border-radius:10px;
+    overflow:hidden;
+}
+.bar span{
+    display:block;
+    height:100%;
+    background:#00f7ff;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:40px;
+    color:#777;
+}
+
+/* SCROLL ANIMATION */
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
 </head>
+
 <body>
 
-<!-- NAV -->
 <nav>
-  <h1>Ahsan</h1>
-  <button onclick="toggleTheme()">Toggle</button>
+    <h2>AHSAN</h2>
+    <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <h2>Hi, I'm Muhammad Ahsan Iqbal</h2>
-  <p id="typing"></p>
-
-  <div class="buttons">
-    <a href="#" target="_blank">GitHub</a>
-    <a href="#">Contact</a>
-    <a href="#">Download Resume</a>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section>
-  <h2>Skills</h2>
-  <ul>
-    <li>Networking (TCP/IP Basics)</li>
-    <li>Penetration Testing (Beginner)</li>
-    <li>SOC Fundamentals</li>
-    <li>C++, Bash, Frontend</li>
-    <li>Tools: Nmap, Wireshark, Burp Suite</li>
-  </ul>
-</section>
-
-<!-- EXPERIENCE -->
-<section>
-  <h2>Experience</h2>
-  <div class="card">
-    <h3>Digital Marketing & Web Development</h3>
+<div class="hero">
+    <h1>Cybersecurity Trainee</h1>
     <p>
-      Managed SEO, Google Ads, Meta Ads, and built WordPress websites.
+        Digital Marketer turned Cybersecurity Analyst. 
+        Skilled in web systems, network analysis, and security research.
     </p>
-  </div>
+</div>
+
+<section id="about" class="hidden">
+    <h2 class="title">About Me</h2>
+    <div class="card">
+        <p>
+            I have a background in digital marketing, WordPress, and web systems,
+            now transitioning into cybersecurity. I focus on SOC operations,
+            network analysis, and web security testing.
+        </p>
+    </div>
 </section>
 
-<!-- PROJECTS -->
-<section>
-  <h2>Projects</h2>
+<section id="skills" class="hidden">
+    <h2 class="title">Skills</h2>
+    <div class="grid">
 
-  <div class="card">
-    <h3>Port Scanner</h3>
-    <p>Python-based scanner to detect open ports.</p>
-  </div>
+        <div class="card">
+            <h3>Cybersecurity</h3>
+            <div class="skill">Nmap<div class="bar"><span style="width:70%"></span></div></div>
+            <div class="skill">Wireshark<div class="bar"><span style="width:65%"></span></div></div>
+        </div>
 
-  <div class="card">
-    <h3>Packet Sniffer</h3>
-    <p>Captured and analyzed network traffic.</p>
-  </div>
+        <div class="card">
+            <h3>Programming</h3>
+            <div class="skill">Python<div class="bar"><span style="width:70%"></span></div></div>
+            <div class="skill">C++<div class="bar"><span style="width:60%"></span></div></div>
+            <div class="skill">Bash<div class="bar"><span style="width:55%"></span></div></div>
+        </div>
 
-  <div class="card">
-    <h3>Automation Script</h3>
-    <p>Linux-based automation for daily tasks.</p>
-  </div>
+        <div class="card">
+            <h3>Web & Marketing</h3>
+            <div class="skill">WordPress<div class="bar"><span style="width:80%"></span></div></div>
+            <div class="skill">SEO<div class="bar"><span style="width:75%"></span></div></div>
+        </div>
 
+    </div>
 </section>
 
-<!-- TERMINAL -->
-<section>
-  <h2>Terminal</h2>
-  <div class="terminal">
-    <div id="output"></div>
-    <input id="input" placeholder="type a command..." onkeydown="runCommand(event)">
-  </div>
+<section id="projects" class="hidden">
+    <h2 class="title">Projects</h2>
+    <div class="grid">
+
+        <div class="card">
+            <h3>Network Scanner</h3>
+            <p>Nmap-based scanning and service detection.</p>
+        </div>
+
+        <div class="card">
+            <h3>Packet Analysis</h3>
+            <p>Traffic inspection using Wireshark.</p>
+        </div>
+
+        <div class="card">
+            <h3>WordPress Security Audit</h3>
+            <p>Analyzed vulnerabilities in CMS systems.</p>
+        </div>
+
+    </div>
 </section>
 
-<!-- BLOG -->
-<section>
-  <h2>Blog</h2>
-  <ul>
-    <li>How I Built a Port Scanner</li>
-    <li>Beginner Guide to Nmap</li>
-  </ul>
-</section>
+<footer>
+    © 2026 Muhammad Ahsan Iqbal | 
+</footer>
 
-<!-- CONTACT -->
-<section>
-  <h2>Contact</h2>
-  <p>Email: muhammadahsaniqbal1819@email.com</p>
-  <p>GitHub: github.com/Muhammad-Ahsan-Iqbal</p>
-</section>
+<script>
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
 
-<script src="script.js"></script>
+document.querySelectorAll(".hidden").forEach(el=>{
+    observer.observe(el);
+});
+</script>
+
 </body>
 </html>
