@@ -1,244 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ahsan | Cybersecurity Portfolio</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muhammad Ahsan Iqbal</title>
 
 <style>
+:root{
+  --bg1:#0b0f1a;
+  --bg2:#05070d;
+  --accent:#00ff9d;
+  --accent2:#7c5cff;
+  --text:#e6f1ff;
+  --muted:#9aa7bd;
+}
+
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui, monospace;
 }
 
 body{
-    background: linear-gradient(135deg,#05070f,#0a0f1f,#05070f);
-    color:#fff;
-    overflow-x:hidden;
+  background: radial-gradient(circle at top, #0f172a, #05070d);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:0;
+  opacity:0.25;
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(120deg, rgba(0,255,157,0.08), rgba(124,92,255,0.08));
+  z-index:1;
+}
+
+.container{
+  position:relative;
+  z-index:2;
 }
 
 /* NAV */
-nav{
-    position:fixed;
-    top:0;
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    padding:20px 50px;
-    backdrop-filter: blur(10px);
-    background: rgba(255,255,255,0.05);
-    z-index:1000;
+header{
+  display:flex;
+  justify-content:space-between;
+  padding:20px 40px;
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,0.3);
+  border-bottom:1px solid rgba(255,255,255,0.05);
 }
 
-nav h2{
-    font-family:'Orbitron';
-    color:#00f7ff;
+.logo{
+  font-weight:800;
+  color:var(--accent);
+  letter-spacing:2px;
 }
 
 nav a{
-    color:#ccc;
-    margin-left:20px;
-    text-decoration:none;
-    transition:0.3s;
+  margin:0 10px;
+  color:var(--muted);
+  text-decoration:none;
+  transition:0.3s;
 }
+
 nav a:hover{
-    color:#00f7ff;
+  color:var(--accent);
 }
 
 /* HERO */
 .hero{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
 }
 
 .hero h1{
-    font-size:3rem;
-    font-family:'Orbitron';
-    color:#00f7ff;
-    animation: glow 2s infinite alternate;
+  font-size:3rem;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
 
 .hero p{
-    margin-top:20px;
-    max-width:600px;
-    color:#aaa;
+  color:var(--muted);
+  margin-top:10px;
 }
 
-@keyframes glow{
-    from{ text-shadow:0 0 10px #00f7ff; }
-    to{ text-shadow:0 0 25px #00f7ff; }
+.btns{
+  margin-top:20px;
 }
 
-/* SECTION */
+button{
+  padding:12px 20px;
+  margin:5px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:black;
+}
+
+.secondary{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+}
+
 section{
-    padding:100px 10%;
+  padding:80px 20px;
+  max-width:1100px;
+  margin:auto;
 }
 
-.title{
-    font-size:2rem;
-    margin-bottom:40px;
-    color:#00f7ff;
+h2{
+  font-size:2rem;
+  margin-bottom:20px;
+  color:var(--accent);
 }
 
-/* CARD */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
 .card{
-    background:rgba(255,255,255,0.05);
-    border-radius:15px;
-    padding:20px;
-    margin:15px;
-    backdrop-filter:blur(10px);
-    transition:0.3s;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:12px;
+  transition:0.3s;
 }
 
 .card:hover{
-    transform:translateY(-10px) scale(1.02);
-    box-shadow:0 0 20px rgba(0,255,255,0.3);
+  transform:translateY(-5px);
+  border-color:var(--accent);
 }
 
-/* GRID */
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+.muted{
+  color:var(--muted);
+  margin-top:10px;
 }
 
-/* SKILLS */
-.skill{
-    margin-bottom:10px;
+/* LEAD FORM */
+form{
+  display:grid;
+  gap:10px;
+  max-width:500px;
+  margin:auto;
 }
-.bar{
-    height:8px;
-    background:#222;
-    border-radius:10px;
-    overflow:hidden;
+
+input,textarea{
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  background:rgba(255,255,255,0.05);
+  color:white;
 }
-.bar span{
-    display:block;
-    height:100%;
-    background:#00f7ff;
-}
+
+textarea{min-height:120px;}
 
 /* FOOTER */
 footer{
-    text-align:center;
-    padding:40px;
-    color:#777;
-}
-
-/* SCROLL ANIMATION */
-.hidden{
-    opacity:0;
-    transform:translateY(50px);
-    transition:1s;
-}
-.show{
-    opacity:1;
-    transform:translateY(0);
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,0.05);
 }
 </style>
 </head>
-
 <body>
 
-<nav>
-    <h2>AHSAN</h2>
-    <div>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-    </div>
-</nav>
+<canvas id="matrix"></canvas>
+<div class="overlay"></div>
 
-<div class="hero">
-    <h1>Cybersecurity Trainee</h1>
-    <p>
-        Digital Marketer turned Cybersecurity Analyst. 
-        Skilled in web systems, network analysis, and security research.
-    </p>
-</div>
+<div class="container">
 
-<section id="about" class="hidden">
-    <h2 class="title">About Me</h2>
-    <div class="card">
-        <p>
-            I have a background in digital marketing, WordPress, and web systems,
-            now transitioning into cybersecurity. I focus on SOC operations,
-            network analysis, and web security testing.
-        </p>
-    </div>
+<header>
+  <div class="logo">Muhamma Ahsan iqb</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1 id="type"></h1>
+  <p>Cybersecurity • SOC • Ethical Hacking • Web Security</p>
+  <div class="btns">
+    <button class="primary">Download CV</button>
+    <button class="secondary">Hire Me</button>
+  </div>
 </section>
 
-<section id="skills" class="hidden">
-    <h2 class="title">Skills</h2>
-    <div class="grid">
-
-        <div class="card">
-            <h3>Cybersecurity</h3>
-            <div class="skill">Nmap<div class="bar"><span style="width:70%"></span></div></div>
-            <div class="skill">Wireshark<div class="bar"><span style="width:65%"></span></div></div>
-        </div>
-
-        <div class="card">
-            <h3>Programming</h3>
-            <div class="skill">Python<div class="bar"><span style="width:70%"></span></div></div>
-            <div class="skill">C++<div class="bar"><span style="width:60%"></span></div></div>
-            <div class="skill">Bash<div class="bar"><span style="width:55%"></span></div></div>
-        </div>
-
-        <div class="card">
-            <h3>Web & Marketing</h3>
-            <div class="skill">WordPress<div class="bar"><span style="width:80%"></span></div></div>
-            <div class="skill">SEO<div class="bar"><span style="width:75%"></span></div></div>
-        </div>
-
-    </div>
+<section id="about">
+  <h2>About Me</h2>
+  <p class="muted">
+    Cybersecurity trainee with experience in digital marketing, WordPress management, SEO campaigns,
+    and growing expertise in network security, Nmap, Wireshark, and SOC workflows.
+  </p>
 </section>
 
-<section id="projects" class="hidden">
-    <h2 class="title">Projects</h2>
-    <div class="grid">
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="card">SOC & Network Security<br><span class="muted">Nmap • Wireshark • Threat Analysis</span></div>
+    <div class="card">Web Systems<br><span class="muted">WordPress • SEO • Email Systems</span></div>
+    <div class="card">Programming<br><span class="muted">Python • C++ • Bash Automation</span></div>
+  </div>
+</section>
 
-        <div class="card">
-            <h3>Network Scanner</h3>
-            <p>Nmap-based scanning and service detection.</p>
-        </div>
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">Logivix Logistics Platform</div>
+    <div class="card">WordPress Security Audit</div>
+    <div class="card">Python Security Toolkit</div>
+  </div>
+</section>
 
-        <div class="card">
-            <h3>Packet Analysis</h3>
-            <p>Traffic inspection using Wireshark.</p>
-        </div>
+<section id="contact">
+  <h2> Contact</h2>
+  <p class="muted">Get in Contact With me</p>
 
-        <div class="card">
-            <h3>WordPress Security Audit</h3>
-            <p>Analyzed vulnerabilities in CMS systems.</p>
-        </div>
-
-    </div>
+  <form onsubmit="sendLead(event)">
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea placeholder="Your Message"></textarea>
+    <button class="primary" type="submit">Send Message</button>
+  </form>
 </section>
 
 <footer>
-    © 2026 Muhammad Ahsan Iqbal | 
+    <a href="https://wa.me/923479832193?text=Hi%20Ahsan,%20I%20want%20to%20discuss%20cybersecurity%20work" 
+   target="_blank"
+   style="
+     position:fixed;
+     bottom:20px;
+     right:20px;
+     background:#25D366;
+     color:white;
+     padding:14px 16px;
+     border-radius:50px;
+     text-decoration:none;
+     font-weight:bold;
+     box-shadow:0 0 20px rgba(37,211,102,0.6);
+     z-index:9999;
+   ">
+  WhatsApp Me
+</a>
+  © 2026 Muhammad Ahsan Iqbal | IT EXPERT
 </footer>
 
-<script>
-const observer = new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-        if(entry.isIntersecting){
-            entry.target.classList.add("show");
-        }
-    });
-});
+</div>
 
-document.querySelectorAll(".hidden").forEach(el=>{
-    observer.observe(el);
-});
+<script>
+// MATRIX
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const letters="01";
+const font=14;
+const cols=canvas.width/font;
+const drops=Array(Math.floor(cols)).fill(1);
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.08)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00ff9d";
+  ctx.font=font+"px monospace";
+
+  for(let i=0;i<drops.length;i++){
+    const text=letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text,i*font,drops[i]*font);
+    if(drops[i]*font>canvas.height&&Math.random()>0.975)drops[i]=0;
+    drops[i]++;
+  }
+}
+setInterval(draw,33);
+
+// TYPE
+const text="SOC Analyst | Cybersecurity Trainee | Web Developer | Digital Marketer";
+let i=0;
+function type(){
+  if(i<text.length){
+    document.getElementById("type").innerHTML+=text.charAt(i);
+    i++;setTimeout(type,60);
+  }
+}
+type();
+
+// LEAD GEN
+function sendLead(e){
+  e.preventDefault();
+  alert("Message sent! (connect backend later: email/API)");
+}
 </script>
 
 </body>
